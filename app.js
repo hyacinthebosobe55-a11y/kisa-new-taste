@@ -22,7 +22,7 @@ loginForm.addEventListener('submit',async e=>{
  e.preventDefault();const button=loginForm.querySelector('button[type="submit"]');button.disabled=true;button.textContent='Connexion...';showAuthMessage('');
  const {data,error}=await supabaseClient.auth.signInWithPassword({email:document.getElementById('loginEmail').value.trim(),password:document.getElementById('loginPassword').value});
  button.disabled=false;button.textContent='Se connecter';
- if(error){showAuthMessage('Connexion impossible : vérifiez votre e-mail et votre mot de passe.');return}
+ if(error){showAuthMessage('Erreur Supabase : '+error.message);return}
  await verifyKisaSession(data.session);
 });
 document.getElementById('logoutBtn').addEventListener('click',async()=>{await supabaseClient.auth.signOut();document.body.classList.remove('authenticated');loginForm.reset();showAuthMessage('Vous êtes déconnecté.',false)});
