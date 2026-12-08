@@ -1,3 +1,33 @@
+// Authentification Supabase — les données métier seront synchronisées dans l'étape suivante.
+const SUPABASE_URL='https://jwjacuvdxnvrbbunbylq.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_9tAc8heWNtyYj2qtvrxgiA_k0Itt6oa';
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const authScreen=document.getElementById('authScreen');
+const loginForm=document.getElementById('loginForm');
+const authMessage=document.getElementById('authMessage');
+function showAuthMessage(message,isError=true){authMessage.textContent=message;authMessage.className='auth-message '+(isError?'error':'success')}
+async function verifyKisaSession(session){
+ if(!session){document.body.classList.remove('authenticated');return}
+ const {data:profile,error}=await supabaseClient.from('profiles').select('full_name,role,active').eq('id',session.user.id).single();
+ if(error||!profile||!profile.active){await supabaseClient.auth.signOut();document.body.classList.remove('authenticated');showAuthMessage('Compte inactif ou profil introuvable. Contactez l’administrateur.');return}
+ document.body.classList.add('authenticated');
+ const status=document.getElementById('connectionStatus');
+ if(status)status.innerHTML='<i></i> Session Supabase active · données locales';
+ const adminName=document.querySelector('.side-bottom b');
+ if(adminName)adminName.textContent=profile.full_name||session.user.email||'Utilisateur';
+ const adminRole=document.querySelector('.side-bottom small');
+ if(adminRole)adminRole.textContent=profile.role;
+}
+loginForm.addEventListener('submit',async e=>{
+ e.preventDefault();const button=loginForm.querySelector('button[type="submit"]');button.disabled=true;button.textContent='Connexion...';showAuthMessage('');
+ const {data,error}=await supabaseClient.auth.signInWithPassword({email:document.getElementById('loginEmail').value.trim(),password:document.getElementById('loginPassword').value});
+ button.disabled=false;button.textContent='Se connecter';
+ if(error){showAuthMessage('Connexion impossible : vérifiez votre e-mail et votre mot de passe.');return}
+ await verifyKisaSession(data.session);
+});
+document.getElementById('logoutBtn').addEventListener('click',async()=>{await supabaseClient.auth.signOut();document.body.classList.remove('authenticated');loginForm.reset();showAuthMessage('Vous êtes déconnecté.',false)});
+supabaseClient.auth.getSession().then(({data})=>verifyKisaSession(data.session));
+supabaseClient.auth.onAuthStateChange((_event,session)=>{if(!session)document.body.classList.remove('authenticated')});
 const $=s=>document.querySelector(s);const money=n=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}).format(Number(n)||0)+' FC';const today=()=>new Date().toISOString().slice(0,10);
 const definitions={
 products:{title:'Produits',desc:'Catalogue des produits et suivi des stocks.',button:'＋ Ajouter un produit',fields:[['name','Nom du produit','text'],['price','Prix de vente (FC)','number'],['stock','Stock disponible','number'],['unit','Unité','text']]},
