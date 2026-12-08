@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#a94708"><meta name="description" content="KISA New Taste — système intégré de gestion">
+<title>KISA New Taste | Gestion intégrée</title>
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="brand-icon">🥞</div><div><strong>KISA</strong><small>New Taste</small></div></div>
+ <div class="side-label">MENU PRINCIPAL</div>
+ <nav id="navigation">
+  <button class="nav-item active" data-page="dashboard">⌂ <span>Tableau de bord</span></button>
+  <button class="nav-item" data-page="products">▦ <span>Produits</span></button>
+  <button class="nav-item" data-page="production">♨ <span>Production</span></button>
+  <button class="nav-item" data-page="purchases">🛒 <span>Achats</span></button>
+  <button class="nav-item" data-page="sales">↗ <span>Ventes</span></button>
+  <button class="nav-item" data-page="employees">♙ <span>Employés</span></button>
+  <button class="nav-item" data-page="partners">♧ <span>Partenaires</span></button>
+  <button class="nav-item" data-page="investors">◈ <span>Investisseurs</span></button>
+  <button class="nav-item" data-page="gains">◉ <span>Répartition des gains</span></button>
+  <button class="nav-item" data-page="reports">▤ <span>Rapports</span></button>
+ </nav>
+ <div class="side-bottom"><div class="avatar">A</div><div><b>Administrateur</b><small>Gestion KISA</small></div><span class="online"></span></div>
+</aside>
+<main class="main">
+ <header class="topbar"><button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button><div class="crumb">KISA New Taste <span>/</span> <b id="pageName">Tableau de bord</b></div><div class="top-actions"><span class="status"><i></i> Données sur cet appareil</span><button class="icon-btn" id="exportBtn" title="Exporter les données">⇩</button></div></header>
+ <section class="content" id="content"></section>
+ <footer>© 2026 KISA New Taste · Système de gestion intégré</footer>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<dialog id="formDialog"><form id="dataForm" method="dialog"><div class="dialog-head"><h2 id="formTitle">Ajouter</h2><button type="button" class="close" id="closeDialog">×</button></div><div id="formFields" class="form-fields"></div><div class="dialog-actions"><button type="button" class="btn light" id="cancelForm">Annuler</button><button class="btn primary" type="submit">Enregistrer</button></div></form></dialog>
+<script src="app.js"></script>
+</body></html>
