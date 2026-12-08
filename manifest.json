@@ -1,1 +1,17 @@
-{"name":"KISA New Taste","short_name":"KISA","start_url":"./","display":"standalone","background_color":"#fff7eb","theme_color":"#a94708","description":"Système intégré de gestion KISA New Taste","icons":[]}
+{
+  "name": "KISA New Taste",
+  "short_name": "KISA",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff7eb",
+  "theme_color": "#a94708",
+  "description": "Système intégré de gestion KISA New Taste",
+  "icons": [
+    {
+      "src": "icons/kisa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
