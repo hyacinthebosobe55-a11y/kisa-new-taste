@@ -1,5 +1,5 @@
-const CACHE='kisa-new-taste-v2';
-const FILES=['./','./index.html','./style.css','./app.js','./manifest.json'];
+const CACHE='kisa-new-taste-v3';
+const FILES=['./','./index.html','./style.css','./app.js','./manifest.json','./icons/kisa-icon.svg'];
 self.addEventListener('install',event=>{
   self.skipWaiting();
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)));
