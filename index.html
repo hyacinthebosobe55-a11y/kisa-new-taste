@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="authScreen" class="auth-screen"><form id="loginForm" class="auth-card"><div class="auth-logo">🥞</div><h1>KISA New Taste</h1><p>Connectez-vous pour accéder à votre espace de gestion.</p><label>Adresse e-mail<input id="loginEmail" type="email" autocomplete="username" required placeholder="Votre e-mail"></label><label>Mot de passe<div class="password-wrap"><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Votre mot de passe"><button type="button" id="togglePassword" class="password-toggle" aria-label="Afficher le mot de passe" aria-pressed="false">Afficher</button></div></label><button class="btn primary auth-submit" type="submit">Se connecter</button><div id="authMessage" class="auth-message" role="status"></div></form></div>
+<div id="authScreen" class="auth-screen"><form id="loginForm" class="auth-card"><div class="auth-logo">🥞</div><h1>KISA New Taste</h1><p>Connectez-vous pour accéder à votre espace de gestion.</p><label>Adresse e-mail<input id="loginEmail" type="email" autocomplete="username" required placeholder="Votre e-mail"></label><label>Mot de passe<div class="password-wrap"><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Votre mot de passe"><button type="button" id="togglePassword" class="password-toggle" aria-label="Afficher le mot de passe" aria-pressed="false"><svg class="eye-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></label><button class="btn primary auth-submit" type="submit">Se connecter</button><div id="authMessage" class="auth-message" role="status"></div></form></div>
 <div class="app-shell">
 <aside class="sidebar" id="sidebar">
  <div class="brand"><div class="brand-icon">🥞</div><div><strong>KISA</strong><small>New Taste</small></div></div>
@@ -44,7 +44,7 @@
  button.addEventListener('click',function(){
    const show=input.type==='password';
    input.type=show?'text':'password';
-   button.textContent=show?'Masquer':'Afficher';
+   button.innerHTML=show?'<svg class="eye-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16 16 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10 10 0 0 0 4-.8"/></svg>':'<svg class="eye-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
    button.setAttribute('aria-label',show?'Masquer le mot de passe':'Afficher le mot de passe');
    button.setAttribute('aria-pressed',String(show));
  });
