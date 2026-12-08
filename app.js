@@ -9,7 +9,9 @@ function showAuthMessage(message,isError=true){authMessage.textContent=message;a
 async function verifyKisaSession(session){
  if(!session){document.body.classList.remove('authenticated');return}
  const {data:profile,error}=await supabaseClient.from('profiles').select('full_name,role,active').eq('id',session.user.id).single();
- if(error||!profile||!profile.active){await supabaseClient.auth.signOut();document.body.classList.remove('authenticated');showAuthMessage('Compte inactif ou profil introuvable. Contactez l’administrateur.');return}
+ if(error){document.body.classList.remove('authenticated');showAuthMessage('Erreur lecture profil Supabase ('+(error.code||'sans code')+') : '+error.message);return}
+ if(!profile){document.body.classList.remove('authenticated');showAuthMessage('Aucun profil trouvé pour : '+session.user.email+'. Vérifiez la table profiles.');return}
+ if(!profile.active){document.body.classList.remove('authenticated');showAuthMessage('Ce profil existe mais son statut active est false.');return}
  document.body.classList.add('authenticated');
  const status=document.getElementById('connectionStatus');
  if(status)status.innerHTML='<i></i> Session Supabase active · données locales';
