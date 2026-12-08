@@ -4,5 +4,7 @@
 
 .password-wrap{display:flex;align-items:stretch;gap:8px;width:100%}
 .password-wrap input{flex:1;width:0}
-.password-toggle{flex:0 0 auto;min-width:82px;border:1px solid var(--line);border-radius:8px;background:#fff3e4;color:var(--brown);font:600 12px inherit;padding:0 12px;cursor:pointer}
+.password-toggle{flex:0 0 46px;width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:#fff3e4;color:var(--brown);cursor:pointer;transition:background .2s,border-color .2s}
+.password-toggle:hover{background:#ffe5c8;border-color:var(--orange2)}
+.eye-icon{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .password-toggle:focus-visible{outline:2px solid var(--orange2);outline-offset:2px}
