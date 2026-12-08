@@ -1,4 +1,4 @@
-const CACHE='kisa-new-taste-v3';
+const CACHE='kisa-new-taste-v4';
 const FILES=['./','./index.html','./style.css','./app.js','./manifest.json','./icons/kisa-icon.svg'];
 self.addEventListener('install',event=>{
   self.skipWaiting();
