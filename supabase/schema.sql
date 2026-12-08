@@ -219,9 +219,10 @@ drop policy if exists "profile read self or managers" on public.profiles;
 create policy "profile read self or managers" on public.profiles for select to authenticated
 using (id = auth.uid() or public.has_any_role(array['admin','manager']));
 drop policy if exists "profile update self or managers" on public.profiles;
-create policy "profile update self or managers" on public.profiles for update to authenticated
-using (id = auth.uid() or public.has_any_role(array['admin','manager']))
-with check (id = auth.uid() or public.has_any_role(array['admin','manager']));
+drop policy if exists "managers update profiles" on public.profiles;
+create policy "managers update profiles" on public.profiles for update to authenticated
+using (public.has_any_role(array['admin','manager']))
+with check (public.has_any_role(array['admin','manager']));
 
 do $$
 declare t text;
