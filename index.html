@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="authScreen" class="auth-screen"><form id="loginForm" class="auth-card"><div class="auth-logo">🥞</div><h1>KISA New Taste</h1><p>Connectez-vous pour accéder à votre espace de gestion.</p><label>Adresse e-mail<input id="loginEmail" type="email" autocomplete="username" required placeholder="Votre e-mail"></label><label>Mot de passe<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Votre mot de passe"></label><button class="btn primary auth-submit" type="submit">Se connecter</button><div id="authMessage" class="auth-message" role="status"></div></form></div>
+<div id="authScreen" class="auth-screen"><form id="loginForm" class="auth-card"><div class="auth-logo">🥞</div><h1>KISA New Taste</h1><p>Connectez-vous pour accéder à votre espace de gestion.</p><label>Adresse e-mail<input id="loginEmail" type="email" autocomplete="username" required placeholder="Votre e-mail"></label><label>Mot de passe<div class="password-wrap"><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Votre mot de passe"><button type="button" id="togglePassword" class="password-toggle" aria-label="Afficher le mot de passe" aria-pressed="false">Afficher</button></div></label><button class="btn primary auth-submit" type="submit">Se connecter</button><div id="authMessage" class="auth-message" role="status"></div></form></div>
 <div class="app-shell">
 <aside class="sidebar" id="sidebar">
  <div class="brand"><div class="brand-icon">🥞</div><div><strong>KISA</strong><small>New Taste</small></div></div>
@@ -36,4 +36,18 @@
 <dialog id="formDialog"><form id="dataForm" method="dialog"><div class="dialog-head"><h2 id="formTitle">Ajouter</h2><button type="button" class="close" id="closeDialog">×</button></div><div id="formFields" class="form-fields"></div><div class="dialog-actions"><button type="button" class="btn light" id="cancelForm">Annuler</button><button class="btn primary" type="submit">Enregistrer</button></div></form></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="app.js"></script>
+<script>
+(function(){
+ const input=document.getElementById('loginPassword');
+ const button=document.getElementById('togglePassword');
+ if(!input||!button)return;
+ button.addEventListener('click',function(){
+   const show=input.type==='password';
+   input.type=show?'text':'password';
+   button.textContent=show?'Masquer':'Afficher';
+   button.setAttribute('aria-label',show?'Masquer le mot de passe':'Afficher le mot de passe');
+   button.setAttribute('aria-pressed',String(show));
+ });
+})();
+</script>
 </body></html>
