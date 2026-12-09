@@ -28,6 +28,15 @@ async function verifyKisaSession(session){
  if(adminName)adminName.textContent=profile.full_name||session.user.email||'Utilisateur';
  const adminRole=document.querySelector('.side-bottom small');
  if(adminRole)adminRole.textContent=profile.role;
+ const avatar=document.querySelector('.side-bottom .avatar');
+ if(avatar && session.user.email?.toLowerCase()==='kisanewtaste@gmail.com'){
+  const photo=document.createElement('img');
+  photo.src='https://jwjacuvdxnvrbbunbylq.supabase.co/storage/v1/object/public/avatars/sav.jpg';
+  photo.alt='Photo de profil administrateur';
+  photo.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:50%;display:block';
+  photo.onerror=()=>{avatar.textContent='A';};
+  avatar.textContent='';avatar.appendChild(photo);
+ }
 }
 loginForm.addEventListener('submit',async e=>{
  e.preventDefault();const button=loginForm.querySelector('button[type="submit"]');button.disabled=true;button.textContent='Connexion...';showAuthMessage('');
