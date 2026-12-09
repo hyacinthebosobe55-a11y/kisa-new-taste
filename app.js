@@ -28,6 +28,16 @@ async function verifyKisaSession(session){
  if(adminName)adminName.textContent=profile.full_name||session.user.email||'Utilisateur';
  const adminRole=document.querySelector('.side-bottom small');
  if(adminRole)adminRole.textContent=profile.role;
+ const adminAvatar=document.querySelector('.side-bottom .avatar');
+ if(adminAvatar){
+  if(session.user.email==='kisanewtaste@gmail.com'){
+   adminAvatar.innerHTML='<img src="data:image/jpeg;base64,BASE64_PLACEHOLDER" alt="Photo de profil KISA">';
+   adminAvatar.classList.add('has-photo');
+  }else{
+   adminAvatar.textContent=(session.user.email||'U').charAt(0).toUpperCase();
+   adminAvatar.classList.remove('has-photo');
+  }
+ }
 }
 loginForm.addEventListener('submit',async e=>{
  e.preventDefault();const button=loginForm.querySelector('button[type="submit"]');button.disabled=true;button.textContent='Connexion...';showAuthMessage('');
